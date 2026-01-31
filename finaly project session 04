@@ -1,0 +1,38 @@
+# Simple Text Adventure Game
+
+current_room = "library"
+inventory = []
+
+while True:
+    print(f"\nYou are in the {current_room}.")
+    command = input("> ").lower()
+
+    if command == "quit":
+        print("Thanks for playing!")
+        break
+
+    # In the library
+    if current_room == "library":
+        if command == "get key" and "key" not in inventory:
+            inventory.append("key")
+            print("You picked up the key.")
+        elif command == "go south":
+            current_room = "corridor"
+            print("You walk south into the corridor.")
+    
+    # In the corridor
+    elif current_room == "corridor":
+        if command == "unlock door" and "key" in inventory:
+            print("You unlocked the door! You win!")
+            break
+        elif command == "go north":
+            current_room = "library"
+            print("You go back to the library.")
+    
+    # Unknown command
+    else:
+        print("Invalid command.")
+    
+    # Show inventory
+    if command == "inventory":
+        print("Inventory:", inventory)
